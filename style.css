@@ -1,24 +1,267 @@
+
+/* BRIDGE LEARN - PROFESSIONAL DESIGN */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #F7F8FC;
     color: #173B68;
-    text-align: center;
-    padding: 80px 20px;
+    line-height: 1.7;
 }
 
-h1 {
+/* HEADER */
+
+header {
+    background: #173B68;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #D6AE52;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #D6AE52;
+}
+
+.login-btn {
+    background: #D6AE52;
     color: #173B68;
-    font-size: 42px;
+    padding: 10px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 480px;
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #173B68, #244F80);
+    color: white;
+}
+
+.tag {
+    color: #D6AE52;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #D6AE52;
+}
+
+.hero p {
+    color: #E2E8F0;
+    font-size: 18px;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    margin: 8px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #D6AE52;
+    color: #173B68;
+}
+
+.secondary-btn {
+    border: 2px solid #D6AE52;
+    color: white;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* LEARNING CARDS */
+
+.services {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.services > p {
+    color: #68778A;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #E4E8F0;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(23, 59, 104, 0.06);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #D6AE52;
+    box-shadow: 0 12px 30px rgba(23, 59, 104, 0.12);
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #173B68;
+}
+
+.card p {
+    color: #68778A;
     margin-bottom: 20px;
 }
 
-p {
-    color: #555;
-    font-size: 18px;
+.card a {
+    color: #A47A20;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* PREMIUM SECTION */
+
+.premium {
+    margin: 30px 7% 70px;
+    padding: 65px 20px;
+    text-align: center;
+    background: #173B68;
+    color: white;
+    border-radius: 20px;
+}
+
+.premium h2 {
+    font-size: 32px;
+    color: #D6AE52;
+}
+
+.premium p {
+    margin: 15px 0;
+}
+
+.premium h3 {
+    font-size: 35px;
+    margin: 20px;
+}
+
+.premium a {
+    display: inline-block;
+    background: #D6AE52;
+    color: #173B68;
+    padding: 12px 28px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102B4D;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h3 {
+    color: #D6AE52;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 75px 15px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .services h2 {
+        font-size: 27px;
+    }
+
+    .premium h2 {
+        font-size: 26px;
+    }
 }
