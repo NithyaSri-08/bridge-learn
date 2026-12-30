@@ -1,1 +1,109 @@
 
+// BRIDGE LEARN - AI ASSISTANT
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const aiSection = document.getElementById("ai");
+
+    if (!aiSection) return;
+
+    aiSection.innerHTML = `
+        <div class="bridge-ai">
+            <div class="ai-heading">
+                <h2>🤖 Bridge AI Assistant</h2>
+                <p>Your Smart Learning Companion</p>
+            </div>
+
+            <div id="chatBox" class="chat-box">
+                <div class="ai-message">
+                    Hello! Welcome to Bridge AI.
+                    How can I help you learn today?
+                </div>
+            </div>
+
+            <div class="ai-input-area">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask anything about your studies..."
+                >
+
+                <button id="sendBtn">Send ➤</button>
+            </div>
+
+            <p class="ai-note">
+                Learn • Create • Grow
+            </p>
+        </div>
+    `;
+
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatBox = document.getElementById("chatBox");
+
+    function sendMessage() {
+
+        const message = input.value.trim();
+
+        if (message === "") return;
+
+        const userMessage = document.createElement("div");
+        userMessage.className = "user-message";
+        userMessage.textContent = message;
+
+        chatBox.appendChild(userMessage);
+
+        input.value = "";
+
+        const reply = document.createElement("div");
+        reply.className = "ai-message";
+
+        const question = message.toLowerCase();
+
+        if (question.includes("hello") ||
+            question.includes("hi")) {
+
+            reply.textContent =
+                "Hello! Welcome to Bridge Learn. How can I help you?";
+
+        } else if (question.includes("html")) {
+
+            reply.textContent =
+                "HTML is used to create the structure of websites.";
+
+        } else if (question.includes("css")) {
+
+            reply.textContent =
+                "CSS is used to style websites with colours, layouts and designs.";
+
+        } else if (question.includes("javascript")) {
+
+            reply.textContent =
+                "JavaScript makes websites interactive and dynamic.";
+
+        } else if (question.includes("study")) {
+
+            reply.textContent =
+                "Create a study timetable, learn one topic at a time and revise regularly!";
+
+        } else {
+
+            reply.textContent =
+                "Thanks for your question! Bridge AI demo is ready. Real AI connection will be added in the next development stage.";
+        }
+
+        chatBox.appendChild(reply);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+
+});
+
