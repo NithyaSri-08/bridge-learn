@@ -117,7 +117,65 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Slide 7: Conclusion\n" +
                 "Slide 8: Thank You\n\n" +
                 "Your PPT outline is ready!";
+            const downloadBtn = document.createElement("button");
+            downloadBtn.textContent = "⬇ Download PPT";
 
+            downloadBtn.style.marginTop = "12px";
+
+            downloadBtn.addEventListener("click", async function () {
+
+                if (typeof pptxgen === "undefined") {
+                    alert("PPT library not loaded. Refresh the page.");
+                    return;
+                }
+
+                const pptx = new pptxgen();
+                pptx.layout = "LAYOUT_WIDE";
+                pptx.author = "Bridge Learn";
+
+                const slides = [
+                    ["Title", topic],
+                    ["Introduction", "Introduction to " + topic],
+                    ["Definition", "Understanding " + topic],
+                    ["Main Concepts", "Important concepts of " + topic],
+                    ["Advantages", "Benefits of " + topic],
+                    ["Applications", "Applications of " + topic],
+                    ["Conclusion", "Summary of " + topic],
+                    ["Thank You", "Thank you!"]
+                ];
+
+                slides.forEach(function (item, index) {
+                    const slide = pptx.addSlide();
+
+                    slide.background = { color: "F5F8FF" };
+
+                    slide.addText(item[0], {
+                        x: 0.7, y: 0.5, w: 12, h: 0.8,
+                        fontSize: 28,
+                        bold: true,
+                        color: "173B68"
+                    });
+
+                    slide.addText(item[1], {
+                        x: 1, y: 2, w: 11, h: 2,
+                        fontSize: 24,
+                        align: "center",
+                        color: "173B68"
+                    });
+
+                    slide.addText("Bridge Learn | " + (index + 1), {
+                        x: 0.7, y: 6.8, w: 12, h: 0.3,
+                        fontSize: 11,
+                        color: "D6AE52"
+                    });
+                });
+
+                await pptx.writeFile({
+                    fileName: "BridgeLearn_Presentation.pptx"
+                });
+            });
+
+            reply.appendChild(downloadBtn);
         } else if (question.includes("study")) {
 
             reply.textContent =
