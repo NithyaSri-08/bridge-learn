@@ -448,7 +448,7 @@ if (contactForm) {
 
         event.preventDefault();
 
-        const name = contactForm.querySelector('input[type="text"]').value;
+        const name = document.getElementById("contactName").value;
 
         alert(
             "Thank you, " + name +
@@ -456,6 +456,10 @@ if (contactForm) {
         );
 
         contactForm.reset();
+
+    });
+
+}
 
     });
 
