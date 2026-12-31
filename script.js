@@ -80,6 +80,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             reply.textContent =
                 "JavaScript makes websites interactive and dynamic.";
+            } else if (question.includes("assignment")) {
+
+    const topic = message
+        .replace(/assignment/ig, "")
+        .replace(/\b(on|about|for)\b/ig, "")
+        .trim();
+
+    reply.textContent =
+        "📚 Assignment Generator\n\n" +
+        "Topic: " + (topic || "Your chosen topic") + "\n\n" +
+        "1. Introduction\n" +
+        "2. Objectives\n" +
+        "3. Main Content\n" +
+        "4. Advantages and Applications\n" +
+        "5. Conclusion\n" +
+        "6. References\n\n" +
+        "Your assignment structure is ready!";
 
         } else if (question.includes("study")) {
 
