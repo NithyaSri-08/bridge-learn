@@ -246,6 +246,82 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             reply.appendChild(downloadBtn);
+                    } else if (question.includes("pdf")) {
+
+            const topic = message
+                .replace(/pdf/ig, "")
+                .replace(/\b(on|about|for|create|make)\b/ig, "")
+                .trim() || "Student Assignment";
+
+            reply.textContent =
+                "📄 PDF Generator\n\n" +
+                "Topic: " + topic + "\n\n" +
+                "Your PDF document is ready!";
+
+            const downloadBtn = document.createElement("button");
+            downloadBtn.textContent = "⬇ Download PDF";
+
+            downloadBtn.style.marginTop = "12px";
+
+            downloadBtn.addEventListener("click", function () {
+
+                if (!window.jspdf || !window.jspdf.jsPDF) {
+                    alert("PDF library not loaded. Please refresh.");
+                    return;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF();
+
+                pdf.setFontSize(22);
+                pdf.setTextColor(23, 59, 104);
+                pdf.text("Bridge Learn", 20, 25);
+
+                pdf.setFontSize(18);
+                pdf.text(topic, 20, 45);
+
+                pdf.setFontSize(14);
+                pdf.text("Introduction", 20, 65);
+
+                pdf.setFontSize(12);
+                pdf.text(
+                    pdf.splitTextToSize(
+                        "Introduction to " + topic,
+                        170
+                    ),
+                    20,
+                    78
+                );
+
+                pdf.setFontSize(14);
+                pdf.text("Main Content", 20, 105);
+
+                pdf.setFontSize(12);
+                pdf.text(
+                    pdf.splitTextToSize(
+                        "Important information about " + topic,
+                        170
+                    ),
+                    20,
+                    118
+                );
+
+                pdf.setFontSize(14);
+                pdf.text("Conclusion", 20, 145);
+
+                pdf.setFontSize(12);
+                pdf.text(
+                    "Summary of " + topic,
+                    20,
+                    158
+                );
+
+                pdf.save("BridgeLearn_Document.pdf");
+            });
+
+            reply.appendChild(downloadBtn);
+
+        } else if (question.includes("study")) {
         } else if (question.includes("study")) {
 
             reply.textContent =
