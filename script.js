@@ -318,7 +318,59 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 pdf.save("BridgeLearn_Document.pdf");
             });
+        } else if (question.includes("excel") ||
+                   question.includes("xlsx")) {
 
+            const topic = message
+                .replace(/excel|xlsx/ig, "")
+                .replace(/\b(on|about|for|create|make)\b/ig, "")
+                .trim() || "Student Data";
+
+            reply.textContent =
+                "📊 Excel Generator\n\n" +
+                "Topic: " + topic + "\n\n" +
+                "Your Excel file is ready!";
+
+            const downloadBtn = document.createElement("button");
+            downloadBtn.textContent = "⬇ Download Excel";
+            downloadBtn.style.marginTop = "12px";
+
+            downloadBtn.addEventListener("click", function () {
+
+                if (typeof XLSX === "undefined") {
+                    alert("Excel library not loaded. Please refresh.");
+                    return;
+                }
+
+                const data = [
+                    ["Bridge Learn"],
+                    ["Topic", topic],
+                    [],
+                    ["Section", "Description"],
+                    ["Introduction", "Introduction to " + topic],
+                    ["Main Content", "Important information about " + topic],
+                    ["Conclusion", "Summary of " + topic]
+                ];
+
+                const worksheet = XLSX.utils.aoa_to_sheet(data);
+
+                const workbook = XLSX.utils.book_new();
+
+                XLSX.utils.book_append_sheet(
+                    workbook,
+                    worksheet,
+                    "Bridge Learn"
+                );
+
+                XLSX.writeFile(
+                    workbook,
+                    "BridgeLearn_Document.xlsx"
+                );
+            });
+
+            reply.appendChild(downloadBtn);
+
+        } else if (question.includes("study")) {
             reply.appendChild(downloadBtn);
         } else if (question.includes("study")) {
 
