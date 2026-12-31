@@ -176,6 +176,78 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             reply.appendChild(downloadBtn);
+                    } else if (question.includes("word") ||
+                   question.includes("docx")) {
+
+            const topic = message
+                .replace(/word|docx/ig, "")
+                .replace(/\b(on|about|for|create|make)\b/ig, "")
+                .trim() || "Student Assignment";
+
+            reply.textContent =
+                "📝 Word Document Generator\n\n" +
+                "Topic: " + topic + "\n\n" +
+                "Your Word document is ready!";
+
+            const downloadBtn = document.createElement("button");
+            downloadBtn.textContent = "⬇ Download Word";
+
+            downloadBtn.addEventListener("click", async function () {
+
+                if (typeof docx === "undefined") {
+                    alert("Word library not loaded. Please refresh.");
+                    return;
+                }
+
+                const documentFile = new docx.Document({
+                    sections: [{
+                        children: [
+                            new docx.Paragraph({
+                                text: "Bridge Learn",
+                                heading: docx.HeadingLevel.TITLE
+                            }),
+                            new docx.Paragraph({
+                                text: topic,
+                                heading: docx.HeadingLevel.HEADING_1
+                            }),
+                            new docx.Paragraph({
+                                text: "Introduction",
+                                heading: docx.HeadingLevel.HEADING_2
+                            }),
+                            new docx.Paragraph(
+                                "Introduction to " + topic
+                            ),
+                            new docx.Paragraph({
+                                text: "Main Content",
+                                heading: docx.HeadingLevel.HEADING_2
+                            }),
+                            new docx.Paragraph(
+                                "Important information about " + topic
+                            ),
+                            new docx.Paragraph({
+                                text: "Conclusion",
+                                heading: docx.HeadingLevel.HEADING_2
+                            }),
+                            new docx.Paragraph(
+                                "Summary of " + topic
+                            )
+                        ]
+                    }]
+                });
+
+                const blob = await docx.Packer.toBlob(documentFile);
+
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = "BridgeLearn_Document.docx";
+                link.click();
+
+                URL.revokeObjectURL(link.href);
+            });
+
+            reply.appendChild(downloadBtn);
+
+        } else if (question.includes("study")) {
         } else if (question.includes("study")) {
 
             reply.textContent =
