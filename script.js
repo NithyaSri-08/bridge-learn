@@ -445,9 +445,8 @@ const contactForm = document.getElementById("contactForm");
 if (contactForm) {
 
     contactForm.addEventListener("submit", function(event) {
-
         event.preventDefault();
-
+console.log("Contact form submitted");
         const name = document.getElementById("contactName").value;
 
         alert(
