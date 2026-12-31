@@ -392,6 +392,51 @@ document.addEventListener("DOMContentLoaded", function () {
             sendMessage();
         }
     });
+// BRIDGE LEARN LOGIN AND SIGN UP UI
 
+const loginForm = document.getElementById("loginForm");
+const loginTabs = document.querySelectorAll(".login-tabs button");
+
+if (loginForm && loginTabs.length === 2) {
+
+    const emailInput = loginForm.querySelector('input[type="email"]');
+    const passwordInput = loginForm.querySelector('input[type="password"]');
+    const submitButton = loginForm.querySelector('button[type="submit"]');
+
+    let currentMode = "login";
+
+    loginTabs[0].addEventListener("click", function () {
+        currentMode = "login";
+        submitButton.textContent = "Login";
+        loginTabs[0].style.background = "#D6AE52";
+        loginTabs[0].style.color = "#173B68";
+        loginTabs[1].style.background = "#173B68";
+        loginTabs[1].style.color = "white";
+    });
+
+    loginTabs[1].addEventListener("click", function () {
+        currentMode = "signup";
+        submitButton.textContent = "Create Account";
+        loginTabs[1].style.background = "#D6AE52";
+        loginTabs[1].style.color = "#173B68";
+        loginTabs[0].style.background = "#173B68";
+        loginTabs[0].style.color = "white";
+    });
+
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!emailInput.value || !passwordInput.value) {
+            alert("Please fill all fields.");
+            return;
+        }
+
+        alert(
+            currentMode === "login"
+                ? "Login demo is ready. Secure authentication will be added later."
+                : "Sign Up demo is ready. Secure account creation will be added later."
+        );
+    });
+}
 });
 
