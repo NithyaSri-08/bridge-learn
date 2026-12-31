@@ -453,4 +453,75 @@ footer h3 {
 .login-note {
     margin-top: 20px;
     font-size: 13px;
+}/* BRIDGE LEARN STUDENT DASHBOARD */
+
+.dashboard-section {
+    padding: 70px 25px;
+    background: #f5f8ff;
+    text-align: center;
+}
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.dashboard-container h2 {
+    color: #173B68;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 16px;
+    border-top: 5px solid #D6AE52;
+    box-shadow: 0 5px 20px rgba(23, 59, 104, 0.10);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+}
+
+.dashboard-card h3 {
+    color: #173B68;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background: #173B68;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.dashboard-card a:hover {
+    background: #D6AE52;
+    color: #173B68;
+}
+
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
 }
