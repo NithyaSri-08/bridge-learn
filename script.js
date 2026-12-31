@@ -398,33 +398,7 @@ const loginForm = document.getElementById("loginForm");
 const loginTabs = document.querySelectorAll(".login-tabs button");
 
 if (loginForm && loginTabs.length === 2) {
-    // BRIDGE LEARN FORGOT PASSWORD DEMO
-
-const forgotPassword = document.getElementById("forgotPassword");
-
-if (forgotPassword) {
-
-    forgotPassword.addEventListener("click", function(event) {
-
-        event.preventDefault();
-
-        const email = document.querySelector(
-            '#loginForm input[type="email"]'
-        ).value;
-
-        if (!email) {
-            alert("Please enter your email address first.");
-            return;
-        }
-
-        alert(
-            "Password reset demo is ready. " +
-            "Real email verification will be added later."
-        );
-
-    });
-
-}
+    
 
     const emailInput = loginForm.querySelector('input[type="email"]');
     const passwordInput = loginForm.querySelector('input[type="password"]');
@@ -464,6 +438,33 @@ if (forgotPassword) {
                 : "Sign Up demo is ready. Secure account creation will be added later."
         );
     });
+}
+        // BRIDGE LEARN FORGOT PASSWORD DEMO
+
+const forgotPassword = document.getElementById("forgotPassword");
+
+if (forgotPassword) {
+
+    forgotPassword.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const email = document.querySelector(
+            '#loginForm input[type="email"]'
+        ).value;
+
+        if (!email) {
+            alert("Please enter your email address first.");
+            return;
+        }
+
+        alert(
+            "Password reset demo is ready. " +
+            "Real email verification will be added later."
+        );
+
+    });
+
 }
     // BRIDGE LEARN CONTACT FORM
 
