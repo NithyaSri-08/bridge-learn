@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const aiSection = document.getElementById("ai");
 
-    if (!aiSection) return;
+    if (aiSection) {
 
     aiSection.innerHTML = `
         <div class="bridge-ai">
