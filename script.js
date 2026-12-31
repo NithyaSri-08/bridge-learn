@@ -438,5 +438,27 @@ if (loginForm && loginTabs.length === 2) {
         );
     });
 }
+    // BRIDGE LEARN CONTACT FORM
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = contactForm.querySelector('input[type="text"]').value;
+
+        alert(
+            "Thank you, " + name +
+            "! Your message demo is submitted successfully."
+        );
+
+        contactForm.reset();
+
+    });
+
+}
 });
 
