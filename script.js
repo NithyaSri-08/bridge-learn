@@ -320,8 +320,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             reply.appendChild(downloadBtn);
-
-        } else if (question.includes("study")) {
         } else if (question.includes("study")) {
 
             reply.textContent =
