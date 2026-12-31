@@ -124,12 +124,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             downloadBtn.addEventListener("click", async function () {
 
-                if (typeof pptxgen === "undefined") {
+                if (typeof PptxGenJS === "undefined") {
                     alert("PPT library not loaded. Refresh the page.");
                     return;
                 }
 
-                const pptx = new pptxgen();
+                const pptx = new PptxGenJS();
                 pptx.layout = "LAYOUT_WIDE";
                 pptx.author = "Bridge Learn";
 
