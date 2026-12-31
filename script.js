@@ -466,7 +466,7 @@ if (forgotPassword) {
 
     });
 
-}
+
     // BRIDGE LEARN CONTACT FORM
 
 const contactForm = document.getElementById("contactForm");
