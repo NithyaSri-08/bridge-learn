@@ -525,3 +525,64 @@ footer h3 {
         grid-template-columns: 1fr;
     }
 }
+/* ABOUT BRIDGE LEARN DESIGN */
+
+.about-section {
+    padding: 70px 25px;
+    background: white;
+    text-align: center;
+}
+
+.about-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-container h2 {
+    color: #173B68;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about-intro {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    color: #666;
+    line-height: 1.8;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.about-card {
+    padding: 30px 25px;
+    background: #f5f8ff;
+    border-bottom: 4px solid #D6AE52;
+    border-radius: 14px;
+}
+
+.about-card h3 {
+    color: #173B68;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.about-tagline {
+    margin-top: 30px;
+    color: #173B68;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+}
