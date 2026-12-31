@@ -109,46 +109,79 @@
 
     </div>
 <!-- BRIDGE LEARN STUDENT DASHBOARD -->
+/* BRIDGE LEARN STUDENT DASHBOARD */
 
-<section class="dashboard-section" id="dashboard">
+.dashboard-section {
+    padding: 70px 25px;
+    background: #f5f8ff;
+    text-align: center;
+}
 
-    <div class="dashboard-container">
+.dashboard-container {
+    max-width: 1100px;
+    margin: auto;
+}
 
-        <h2>🌉 Welcome to Bridge Learn!</h2>
+.dashboard-container h2 {
+    color: #173B68;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
 
-        <p>Your Student Learning Dashboard</p>
+.dashboard-container > p {
+    color: #666;
+    margin-bottom: 35px;
+}
 
-        <div class="dashboard-cards">
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
 
-            <div class="dashboard-card">
-                <h3>📚 School Zone</h3>
-                <p>Question papers and assignment help.</p>
-                <a href="#school">Explore</a>
-            </div>
+.dashboard-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 16px;
+    border-top: 5px solid #D6AE52;
+    box-shadow: 0 5px 20px rgba(23, 59, 104, 0.10);
+    transition: 0.3s;
+}
 
-            <div class="dashboard-card">
-                <h3>🎓 College Zone</h3>
-                <p>Seminar topics, PPT and project help.</p>
-                <a href="#college">Explore</a>
-            </div>
+.dashboard-card:hover {
+    transform: translateY(-7px);
+}
 
-            <div class="dashboard-card">
-                <h3>💻 Skill Development</h3>
-                <p>Learn HTML, CSS and Excel skills.</p>
-                <a href="#skills">Explore</a>
-            </div>
+.dashboard-card h3 {
+    color: #173B68;
+    margin-bottom: 12px;
+}
 
-            <div class="dashboard-card">
-                <h3>🤖 Bridge AI</h3>
-                <p>Get study ideas and learning guidance.</p>
-                <a href="#ai">Explore</a>
-            </div>
+.dashboard-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
 
-        </div>
+.dashboard-card a {
+    display: inline-block;
+    background: #173B68;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+}
 
-    </div>
+.dashboard-card a:hover {
+    background: #D6AE52;
+    color: #173B68;
+}
 
-</section>
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
 </section>
 <section class="premium">
     <h2>Unlock More with Premium</h2>
