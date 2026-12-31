@@ -97,6 +97,26 @@ document.addEventListener("DOMContentLoaded", function () {
         "5. Conclusion\n" +
         "6. References\n\n" +
         "Your assignment structure is ready!";
+                    } else if (question.includes("ppt") ||
+                   question.includes("powerpoint")) {
+
+            const topic = message
+                .replace(/ppt|powerpoint/ig, "")
+                .replace(/\b(on|about|for|create|make)\b/ig, "")
+                .trim();
+
+            reply.textContent =
+                "📊 PPT Generator\n\n" +
+                "Topic: " + (topic || "Your chosen topic") + "\n\n" +
+                "Slide 1: Title\n" +
+                "Slide 2: Introduction\n" +
+                "Slide 3: Definition\n" +
+                "Slide 4: Main Concepts\n" +
+                "Slide 5: Advantages\n" +
+                "Slide 6: Applications\n" +
+                "Slide 7: Conclusion\n" +
+                "Slide 8: Thank You\n\n" +
+                "Your PPT outline is ready!";
 
         } else if (question.includes("study")) {
 
