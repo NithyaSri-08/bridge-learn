@@ -392,6 +392,7 @@ document.addEventListener("DOMContentLoaded", function () {
             sendMessage();
         }
     });
+        }
 // BRIDGE LEARN LOGIN AND SIGN UP UI
 
 const loginForm = document.getElementById("loginForm");
