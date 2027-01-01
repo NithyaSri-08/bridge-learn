@@ -447,7 +447,6 @@ const forgotPassword = document.getElementById("forgotPassword");
 if (forgotPassword) {
 
     forgotPassword.addEventListener("click", function(event) {
-        ("Forgot Password button found:", !!forgotPassword);
 
         event.preventDefault();
 
