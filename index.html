@@ -92,12 +92,18 @@
                 placeholder="Enter your email"
                 required
             >
-
-            <input
-                type="password"
-                placeholder="Enter your password"
-                required
-            >
+<div class="password-wrapper">
+    <input
+        type="password"
+        id="loginPassword"
+        placeholder="Enter your password"
+        required
+    >
+    <button type="button" id="togglePassword">
+        Show
+    </button>
+</div>
+            
 
             <button type="submit">Continue</button>
             <p class="forgot-password">
