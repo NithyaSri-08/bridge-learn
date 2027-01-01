@@ -465,7 +465,7 @@ if (forgotPassword) {
         );
 
     });
-
+}
 
     // BRIDGE LEARN CONTACT FORM
 
